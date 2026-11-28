@@ -1,0 +1,673 @@
+[
+    {
+        "test_id": "RET001",
+        "question": "What diagnoses are documented?",
+        "configuration": "faiss_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.0313,
+        "retrieved_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": 1,
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "distance": 1.6038737297058105,
+                "retrieval_provider": "faiss",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET002",
+        "question": "What medications are documented?",
+        "configuration": "faiss_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.0431,
+        "retrieved_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": 1,
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "distance": 1.1607365608215332,
+                "retrieval_provider": "faiss",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET003",
+        "question": "high blood pressure",
+        "configuration": "faiss_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.0369,
+        "retrieved_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": 1,
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "distance": 1.4343171119689941,
+                "retrieval_provider": "faiss",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET004",
+        "question": "metformin",
+        "configuration": "faiss_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.0348,
+        "retrieved_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": 1,
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "distance": 1.1997108459472656,
+                "retrieval_provider": "faiss",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET005",
+        "question": "What is the patient's blood pressure reading?",
+        "configuration": "faiss_vector",
+        "answerable": false,
+        "retrieved_count": 1,
+        "latency_seconds": 0.0417,
+        "retrieved_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": 1,
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "distance": 1.3110076189041138,
+                "retrieval_provider": "faiss",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "reciprocal_rank": null,
+        "hit": null,
+        "returned_chunks_for_unanswerable": true
+    },
+    {
+        "test_id": "RET006",
+        "question": "When is the next follow-up?",
+        "configuration": "faiss_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.042,
+        "retrieved_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": 1,
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "distance": 1.6625392436981201,
+                "retrieval_provider": "faiss",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET007",
+        "question": "What treatment was provided for the fractured leg?",
+        "configuration": "faiss_vector",
+        "answerable": false,
+        "retrieved_count": 1,
+        "latency_seconds": 0.0426,
+        "retrieved_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": 1,
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "distance": 1.568998098373413,
+                "retrieval_provider": "faiss",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "reciprocal_rank": null,
+        "hit": null,
+        "returned_chunks_for_unanswerable": true
+    },
+    {
+        "test_id": "RET001",
+        "question": "What diagnoses are documented?",
+        "configuration": "azure_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5654,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.65919125,
+                "retrieval_provider": "azure",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET002",
+        "question": "What medications are documented?",
+        "configuration": "azure_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5963,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.6456318,
+                "retrieval_provider": "azure",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET003",
+        "question": "high blood pressure",
+        "configuration": "azure_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5953,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.6098151,
+                "retrieval_provider": "azure",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET004",
+        "question": "metformin",
+        "configuration": "azure_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.6563,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.61095005,
+                "retrieval_provider": "azure",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET005",
+        "question": "What is the patient's blood pressure reading?",
+        "configuration": "azure_vector",
+        "answerable": false,
+        "retrieved_count": 1,
+        "latency_seconds": 0.6185,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.6412754,
+                "retrieval_provider": "azure",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "reciprocal_rank": null,
+        "hit": null,
+        "returned_chunks_for_unanswerable": true
+    },
+    {
+        "test_id": "RET006",
+        "question": "When is the next follow-up?",
+        "configuration": "azure_vector",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.621,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.6201691,
+                "retrieval_provider": "azure",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET007",
+        "question": "What treatment was provided for the fractured leg?",
+        "configuration": "azure_vector",
+        "answerable": false,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5883,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.54361606,
+                "retrieval_provider": "azure",
+                "search_mode": "vector"
+            }
+        ],
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "reciprocal_rank": null,
+        "hit": null,
+        "returned_chunks_for_unanswerable": true
+    },
+    {
+        "test_id": "RET001",
+        "question": "What diagnoses are documented?",
+        "configuration": "azure_keyword",
+        "answerable": true,
+        "retrieved_count": 0,
+        "latency_seconds": 0.2218,
+        "retrieved_chunks": [],
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "relevant_retrieved": 0
+    },
+    {
+        "test_id": "RET002",
+        "question": "What medications are documented?",
+        "configuration": "azure_keyword",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.2498,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.3863542,
+                "retrieval_provider": "azure",
+                "search_mode": "keyword"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET003",
+        "question": "high blood pressure",
+        "configuration": "azure_keyword",
+        "answerable": true,
+        "retrieved_count": 0,
+        "latency_seconds": 0.2199,
+        "retrieved_chunks": [],
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "relevant_retrieved": 0
+    },
+    {
+        "test_id": "RET004",
+        "question": "metformin",
+        "configuration": "azure_keyword",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.2206,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.27804267,
+                "retrieval_provider": "azure",
+                "search_mode": "keyword"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET005",
+        "question": "What is the patient's blood pressure reading?",
+        "configuration": "azure_keyword",
+        "answerable": false,
+        "retrieved_count": 1,
+        "latency_seconds": 0.2208,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.27804267,
+                "retrieval_provider": "azure",
+                "search_mode": "keyword"
+            }
+        ],
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "reciprocal_rank": null,
+        "hit": null,
+        "returned_chunks_for_unanswerable": true
+    },
+    {
+        "test_id": "RET006",
+        "question": "When is the next follow-up?",
+        "configuration": "azure_keyword",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.2237,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 1.0507511,
+                "retrieval_provider": "azure",
+                "search_mode": "keyword"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET007",
+        "question": "What treatment was provided for the fractured leg?",
+        "configuration": "azure_keyword",
+        "answerable": false,
+        "retrieved_count": 1,
+        "latency_seconds": 0.2223,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.55608535,
+                "retrieval_provider": "azure",
+                "search_mode": "keyword"
+            }
+        ],
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "reciprocal_rank": null,
+        "hit": null,
+        "returned_chunks_for_unanswerable": true
+    },
+    {
+        "test_id": "RET001",
+        "question": "What diagnoses are documented?",
+        "configuration": "azure_hybrid",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5563,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.01666666753590107,
+                "retrieval_provider": "azure",
+                "search_mode": "hybrid"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET002",
+        "question": "What medications are documented?",
+        "configuration": "azure_hybrid",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.6029,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.03333333507180214,
+                "retrieval_provider": "azure",
+                "search_mode": "hybrid"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET003",
+        "question": "high blood pressure",
+        "configuration": "azure_hybrid",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5768,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.01666666753590107,
+                "retrieval_provider": "azure",
+                "search_mode": "hybrid"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET004",
+        "question": "metformin",
+        "configuration": "azure_hybrid",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5339,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.03333333507180214,
+                "retrieval_provider": "azure",
+                "search_mode": "hybrid"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET005",
+        "question": "What is the patient's blood pressure reading?",
+        "configuration": "azure_hybrid",
+        "answerable": false,
+        "retrieved_count": 1,
+        "latency_seconds": 0.6125,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.03333333507180214,
+                "retrieval_provider": "azure",
+                "search_mode": "hybrid"
+            }
+        ],
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "reciprocal_rank": null,
+        "hit": null,
+        "returned_chunks_for_unanswerable": true
+    },
+    {
+        "test_id": "RET006",
+        "question": "When is the next follow-up?",
+        "configuration": "azure_hybrid",
+        "answerable": true,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5999,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.03333333507180214,
+                "retrieval_provider": "azure",
+                "search_mode": "hybrid"
+            }
+        ],
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "relevant_retrieved": 1
+    },
+    {
+        "test_id": "RET007",
+        "question": "What treatment was provided for the fractured leg?",
+        "configuration": "azure_hybrid",
+        "answerable": false,
+        "retrieved_count": 1,
+        "latency_seconds": 0.5661,
+        "retrieved_chunks": [
+            {
+                "id": "258d7465ef365f7699af3b0868f7c382caef23649f71b4f91c70000b24b4cb4e",
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1",
+                "text": "Clinical Note Date: 09/15/2026 Chief Complaint: Patient presents for follow-up of hypertension and type 2 diabetes mellitus. History: The patient has a history of hypertension and type 2 diabetes mellitus. Current medications include metformin and lisinopril. Assessment: 1. Essential hypertension. 2. Type 2 diabetes mellitus without complications. Plan: Continue current medications. Follow up in three months.",
+                "score": 0.03333333507180214,
+                "retrieval_provider": "azure",
+                "search_mode": "hybrid"
+            }
+        ],
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "reciprocal_rank": null,
+        "hit": null,
+        "returned_chunks_for_unanswerable": true
+    }
+]

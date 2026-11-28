@@ -1,7 +1,65 @@
+
+# Python virtual environments
 .venv/
+venv/
+env/
+
+# Environment variables and credentials
 .env
+.env.*
+!.env.example
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Local IDE configuration
 .vscode/
-data/raw/
-data/processed/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Local Streamlit secrets
+.streamlit/secrets.toml
+
+# Private data
+data/private/
+data/confidential/
+
+# Local vector index artifacts
+*.faiss
+
+# Local model weights
+models/
+*.safetensors
+*.gguf
+
+# Credential files
+*.pem
+*.key
+credentials.json
+secrets.json

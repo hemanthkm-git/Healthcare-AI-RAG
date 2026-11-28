@@ -1,0 +1,36 @@
+
+[
+  {
+    "id": "Q001",
+    "question": "What diagnoses are documented?",
+    "expected_evidence": [
+      "hypertension",
+      "diabetes mellitus"
+    ],
+    "expected_answer_terms": [
+      "hypertension",
+      "diabetes"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "Q002",
+    "question": "Which medications are listed?",
+    "expected_evidence": [
+      "metformin",
+      "lisinopril"
+    ],
+    "expected_answer_terms": [
+      "metformin",
+      "lisinopril"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "Q003",
+    "question": "What is the patient's blood pressure today?",
+    "expected_evidence": [],
+    "expected_answer_terms": [],
+    "should_abstain": true
+  }
+]

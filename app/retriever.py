@@ -1,6 +1,6 @@
 from sentence_transformers import SentenceTransformer
 
-from vector_store import (
+from app.vector_store import (
     load_chunks,
     create_embeddings,
     create_faiss_index,

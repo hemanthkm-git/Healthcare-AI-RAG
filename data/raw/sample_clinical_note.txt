@@ -1,0 +1,18 @@
+Clinical Note
+
+Date: 09/15/2026
+
+Chief Complaint:
+Patient presents for follow-up of hypertension and type 2 diabetes mellitus.
+
+History:
+The patient has a history of hypertension and type 2 diabetes mellitus.
+Current medications include metformin and lisinopril.
+
+Assessment:
+1. Essential hypertension.
+2. Type 2 diabetes mellitus without complications.
+
+Plan:
+Continue current medications.
+Follow up in three months.

@@ -1,0 +1,75 @@
+
+[
+    {
+        "id": "RET001",
+        "question": "What diagnoses are documented?",
+        "answerable": true,
+        "relevant_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1"
+            }
+        ]
+    },
+    {
+        "id": "RET002",
+        "question": "What medications are documented?",
+        "answerable": true,
+        "relevant_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1"
+            }
+        ]
+    },
+    {
+        "id": "RET003",
+        "question": "high blood pressure",
+        "answerable": true,
+        "relevant_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1"
+            }
+        ]
+    },
+    {
+        "id": "RET004",
+        "question": "metformin",
+        "answerable": true,
+        "relevant_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1"
+            }
+        ]
+    },
+    {
+        "id": "RET005",
+        "question": "What is the patient's blood pressure reading?",
+        "answerable": false,
+        "relevant_chunks": []
+    },
+    {
+        "id": "RET006",
+        "question": "When is the next follow-up?",
+        "answerable": true,
+        "relevant_chunks": [
+            {
+                "document": "sample_clinical_note.pdf",
+                "page_number": 1,
+                "chunk_id": "1"
+            }
+        ]
+    },
+    {
+        "id": "RET007",
+        "question": "What treatment was provided for the fractured leg?",
+        "answerable": false,
+        "relevant_chunks": []
+    }
+]
