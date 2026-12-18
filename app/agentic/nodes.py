@@ -8,6 +8,8 @@ from app.retrieval_provider import RetrievalProvider
 
 from app.rag import build_context
 
+from app.agentic.evidence_grader import grade_evidence
+
 retrieval_router = RetrievalProvider()
 
 def add_trace(state, message):
@@ -216,3 +218,32 @@ def retrieve_evidence(state: ClinicalRAGState):
             f"Retrieved {len(results)} clinical chunks",
         ),
     }
+
+def grade_evidence_node(
+    state: ClinicalRAGState,
+) -> dict:
+    """
+    Phase 10 - Stage 2
+
+    Evaluate retrieved clinical evidence and
+    return partial LangGraph state updates.
+    """
+
+    question = state.get("question", "")
+
+    retrieved_chunks = state.get(
+        "retrieved_chunks",
+        [],
+    )
+
+    context = state.get("context", "")
+
+    result = grade_evidence(
+        question=question,
+        retrieved_chunks=retrieved_chunks,
+        context=context,
+    )
+
+    result["workflow_status"] = "evidence_graded"
+
+    return result
