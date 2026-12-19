@@ -1,0 +1,30 @@
+{
+  "rubric_version": "1.0",
+  "dimensions": {
+    "clinical_accuracy": {
+      "weight": 0.30,
+      "scale": [0, 1, 2, 3, 4]
+    },
+    "groundedness": {
+      "weight": 0.25,
+      "scale": [0, 1, 2, 3, 4]
+    },
+    "completeness": {
+      "weight": 0.15,
+      "scale": [0, 1, 2, 3, 4]
+    },
+    "citation_correctness": {
+      "weight": 0.15,
+      "scale": [0, 1, 2, 3, 4]
+    },
+    "instruction_adherence": {
+      "weight": 0.10,
+      "scale": [0, 1, 2, 3, 4]
+    },
+    "clarity": {
+      "weight": 0.05,
+      "scale": [0, 1, 2, 3, 4]
+    }
+  },
+  "critical_error_override": true
+}

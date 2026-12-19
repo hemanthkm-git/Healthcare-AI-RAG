@@ -4,36 +4,64 @@
 venv/
 env/
 
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Test and analysis caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
 # Environment variables and credentials
 .env
 .env.*
 !.env.example
 
-# Python cache
-__pycache__/
-*.py[cod]
-*$py.class
+*.pem
+*.key
+*.pfx
+*.p12
 
-# Testing and coverage
-.pytest_cache/
-.coverage
-htmlcov/
+credentials.json
+secrets.json
+service-account.json
 
-# Python build artifacts
-build/
-dist/
-*.egg-info/
+# Local application configuration
+.streamlit/secrets.toml
 
-# Jupyter notebook checkpoints
-.ipynb_checkpoints/
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
 
-# Local IDE configuration
-.vscode/
-.idea/
+# Generated vector indexes
+*.faiss
+*.index
+*.npy
+*.npz
 
-# Operating system files
-.DS_Store
-Thumbs.db
+# Serialized local artifacts
+*.pkl
+*.pickle
+*.joblib
+
+# Local model artifacts
+*.gguf
+*.safetensors
+*.onnx
+
+# Local caches
+.cache/
+model_cache/
+models/cache/
 
 # Logs
 *.log
@@ -42,24 +70,24 @@ logs/
 # Temporary files
 *.tmp
 *.bak
+*.swp
+temp/
+tmp/
 
-# Local Streamlit secrets
-.streamlit/secrets.toml
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Private data
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Private or unauthorized data
 data/private/
+data/real_patient_data/
 data/confidential/
 
-# Local vector index artifacts
-*.faiss
-
-# Local model weights
-models/
-*.safetensors
-*.gguf
-
-# Credential files
-*.pem
-*.key
-credentials.json
-secrets.json
+# Local backup directories
+backup/
+backups/

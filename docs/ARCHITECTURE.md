@@ -1,201 +1,306 @@
 
-# System Architecture
+# Healthcare-AI-RAG — Technical Architecture
 
-## 1. Architecture Overview
+## 1. Purpose
 
-The Healthcare AI RAG application follows a modular architecture
-that separates document processing, embedding generation, retrieval,
-language model inference, application interfaces, and evaluation.
+This document describes the architecture, components, data flow, design decisions and limitations of the Healthcare-AI-RAG research prototype.
 
-The architecture supports local, hybrid, and cloud-enabled
-execution configurations.
+The architecture supports local and cloud-based retrieval and generation, with an extended agentic workflow for clinical evidence assessment.
 
-## 2. Document Ingestion Pipeline
+## 2. Architectural Principles
 
-```mermaid
-flowchart LR
-    A[Clinical PDF] --> B[pypdf Extraction]
-    B --> C[Text Cleaning]
-    C --> D[Overlapping Chunking]
-    D --> E[Structured JSON]
-    E --> F[Embedding Generation]
-    F --> G[Vector Index]
-```
-
-The ingestion pipeline extracts clinical text from PDF documents,
-cleans the extracted text, and divides it into overlapping chunks.
-
-Each chunk retains:
-
-- Source document name
-- Page number
-- Chunk identifier
-- Clinical text
-
-The initial implementation uses a chunk size of 100 words
-with an overlap of 20 words.
-
-## 3. Local Retrieval Architecture
-
-The local retrieval pipeline uses the all-MiniLM-L6-v2
-sentence-transformer model to generate 384-dimensional embeddings.
-
-FAISS IndexFlatL2 provides exact vector similarity retrieval.
-
-The local retriever loads the processed clinical chunks and
-constructs the vector index during initialization.
-
-Persistent FAISS index storage is a future enhancement.
-
-## 4. Cloud Retrieval Architecture
-
-The cloud retrieval pipeline uses Azure OpenAI embeddings
-and Azure AI Search.
-
-The Azure embedding dimensions are configured through
-environment variables and validated during embedding generation.
-
-Azure AI Search supports:
-
-- HNSW vector retrieval
-- BM25 keyword retrieval
-- Hybrid retrieval using Reciprocal Rank Fusion
-
-Clinical text, vectors, and source metadata are stored
-within the Azure Search index.
-
-Deterministic document identifiers support repeatable ingestion.
-
-Batch processing reduces embedding request overhead.
-
-## 5. Retrieval Provider Abstraction
-
-The RetrievalProvider class provides a common interface
-for local and cloud retrieval.
-
-```mermaid
-flowchart TD
-    A[Clinical Question] --> B[Retrieval Provider Router]
-    B --> C[FAISS Retriever]
-    B --> D[Azure Retriever]
-    D --> E[Vector Search]
-    D --> F[Keyword Search]
-    D --> G[Hybrid Search]
-    C --> H[Retrieved Evidence]
-    E --> H
-    F --> H
-    G --> H
-```
-
-Retrievers are initialized lazily and reused during application
-execution.
-
-## 6. Generation Architecture
-
-The LLM provider abstraction supports:
-
-- Ollama with Llama 3.2 3B
-- Azure OpenAI
-
-Both providers receive a clinical system prompt and retrieved
-clinical context.
-
-The generation layer instructs models to preserve documented
-clinical facts, avoid unsupported information, and abstain
-when relevant evidence is unavailable.
-
-## 7. API Architecture
-
-FastAPI exposes the clinical question-answering functionality
-through REST endpoints.
-
-The API supports:
-
-- Request validation
-- Retrieval provider selection
-- Search mode selection
-- LLM provider selection
-- Source metadata
-- Retrieved clinical text
-- Latency measurements
-- Generation token usage
-
-## 8. Frontend Architecture
-
-Streamlit provides an interactive clinical information
-retrieval interface.
-
-A separate evaluation dashboard presents retrieval benchmark
-metrics, test case details, and CSV export.
-
-## 9. Agentic Architecture
-
-The initial LangGraph workflow is under development.
-
-```mermaid
-flowchart TD
-    A[START] --> B[Initialize State]
-    B --> C[Classify Clinical Question]
-    C --> D[Select Retrieval Strategy]
-    D --> E[Retrieve Clinical Evidence]
-    E --> F[END]
-```
-
-The initial implementation focuses on state management,
-clinical classification, retrieval routing, and execution tracing.
-
-## 10. Planned Agentic Workflow
-
-```mermaid
-flowchart TD
-    A[Clinical Question] --> B[Classify Question]
-    B --> C[Select Retrieval Strategy]
-    C --> D[Retrieve Evidence]
-    D --> E{Evidence Sufficient?}
-
-    E -->|Yes| F[Generate Clinical Answer]
-    E -->|No| G{Retry Available?}
-
-    G -->|Yes| H[Rewrite Query]
-    H --> D
-
-    G -->|No| I[Abstain]
-
-    F --> J{Answer Grounded?}
-    J -->|Yes| K[Return Answer]
-    J -->|No| L[Human Review]
-
-    I --> M[END]
-    K --> M
-    L --> M
-```
-
-Evidence grading, conditional routing, query rewriting,
-groundedness verification, and human review are planned
-extensions rather than completed production capabilities.
-
-## 11. Design Principles
-
-- Modular software architecture
+- Modularity
 - Separation of concerns
-- Configuration-driven provider selection
-- Reusable retrieval and generation components
-- Evidence preservation
-- Human-centered clinical quality evaluation
-- Bounded agentic execution
-- Cost-conscious cloud integration
-- Responsible AI development
+- Provider-independent interfaces
+- Evidence-based generation
+- Reproducible evaluation
+- Controlled workflow execution
+- Privacy-oriented development
+- Local-first experimentation
+- Safe failure handling
 
-## 12. Scalability Considerations
+## 3. Logical Architecture
 
-Future scalability improvements include:
+```mermaid
+flowchart TB
 
-- Incremental document indexing
-- Persistent local vector storage
-- Metadata-based patient and document filtering
-- Asynchronous processing
-- Embedding caching
-- Concurrent request management
-- Container deployment
+    subgraph Presentation
+        UI[Streamlit]
+        SW[Swagger UI]
+    end
+
+    subgraph Application
+        API[FastAPI]
+        VAL[Request Validation]
+    end
+
+    subgraph Orchestration
+        GRAPH[LangGraph]
+        STATE[Clinical Workflow State]
+        ROUTE[Conditional Routing]
+    end
+
+    subgraph Retrieval
+        FAISS[FAISS]
+        AZSEARCH[Azure AI Search]
+        REWRITE[Query Rewriting]
+    end
+
+    subgraph Generation
+        OLLAMA[Ollama]
+        AZURE[Azure OpenAI]
+    end
+
+    subgraph ClinicalValidation
+        GRADE[Evidence Grading]
+        GROUND[Groundedness]
+        CITE[Citation Validation]
+        REVIEW[Human Review]
+    end
+
+    subgraph Data
+        DOCS[Synthetic Clinical Documents]
+        GOLD[Golden Evaluation Data]
+        META[Chunk Metadata]
+    end
+
+    subgraph Operations
+        LOG[Logging]
+        METRIC[Metrics]
+        TRACE[Execution Traces]
+        TEST[Regression Tests]
+    end
+
+    UI --> API
+    SW --> API
+    API --> VAL --> GRAPH
+
+    GRAPH --> STATE
+    GRAPH --> ROUTE
+
+    GRAPH --> FAISS
+    GRAPH --> AZSEARCH
+    GRAPH --> REWRITE
+
+    GRAPH --> OLLAMA
+    GRAPH --> AZURE
+
+    GRAPH --> GRADE
+    GRAPH --> GROUND
+    GRAPH --> CITE
+    GRAPH --> REVIEW
+
+    DOCS --> FAISS
+    DOCS --> AZSEARCH
+    META --> FAISS
+    META --> AZSEARCH
+
+    GOLD --> TEST
+
+    GRAPH -.-> LOG
+    GRAPH -.-> METRIC
+    GRAPH -.-> TRACE
+```
+
+This diagram describes the target architecture, including extended components that require implementation and validation.
+
+## 4. Data Ingestion Layer
+
+Responsibilities:
+
+- Load synthetic clinical documents.
+- Extract PDF text.
+- Preserve clinical terminology.
+- Identify document boundaries.
+- Attach source metadata.
+- Prepare text for chunking.
+
+Input:
+
+Synthetic clinical PDF documents.
+
+Output:
+
+Extracted clinical text and metadata.
+
+## 5. Chunking Layer
+
+Chunking divides documents into smaller segments.
+
+Important parameters:
+
+- Chunk size
+- Chunk overlap
+- Document section
+- Source page
+- Chunk identifier
+
+Clinical information such as medication names, dosage, frequency, units and negation should remain associated wherever possible.
+
+## 6. Embedding Layer
+
+The embedding layer converts text into numerical vectors.
+
+Document and query embeddings must use compatible embedding models.
+
+Changing the embedding model generally requires rebuilding the corresponding index.
+
+## 7. Retrieval Layer
+
+### Local retrieval
+
+FAISS provides vector similarity search.
+
+Associated metadata connects vector results to source documents.
+
+### Cloud retrieval
+
+Azure AI Search supports keyword, vector and hybrid retrieval.
+
+### Retrieval strategy
+
+The selected strategy depends on question characteristics and available provider capabilities.
+
+Exact clinical terms may benefit from lexical retrieval.
+
+Semantic questions may benefit from vector retrieval.
+
+Hybrid retrieval can combine both approaches.
+
+## 8. Generation Layer
+
+The generation layer receives:
+
+- Original clinical question
+- Retrieved evidence
+- Source identifiers
+- Prompt instructions
+- Model configuration
+
+It produces a provisional answer.
+
+Ollama and Azure OpenAI are configurable alternative providers.
+
+## 9. Agentic Orchestration Layer
+
+LangGraph coordinates the clinical workflow.
+
+Core components:
+
+- Shared state
+- Workflow nodes
+- Directed edges
+- Conditional transitions
+- Controlled cycles
+- Terminal outcomes
+
+## 10. Clinical Workflow Sequence
+
+```mermaid
+sequenceDiagram
+
+    participant U as User
+    participant A as API
+    participant G as LangGraph
+    participant R as Retriever
+    participant E as Evidence Grader
+    participant L as LLM
+    participant V as Validator
+
+    U->>A: Clinical question
+    A->>G: Validated request
+    G->>R: Retrieve evidence
+    R-->>G: Clinical chunks
+    G->>E: Grade evidence
+    E-->>G: Evidence decision
+
+    alt Sufficient evidence
+        G->>L: Question and evidence
+        L-->>G: Provisional answer
+        G->>V: Validate answer
+        V-->>G: Validation outcome
+    else Insufficient evidence
+        G->>G: Rewrite query
+        G->>R: Bounded retrieval retry
+    else Contradictory evidence
+        G->>G: Human review route
+    end
+
+    G-->>A: Final workflow state
+    A-->>U: Answer or safe status
+```
+
+## 11. State Management
+
+The state records:
+
+- Original question
+- Current retrieval query
+- Question classification
+- Retrieval provider
+- Search mode
+- LLM provider
+- Retrieved chunks
+- Evidence grade
+- Retry counters
+- Query history
+- Provisional answer
+- Groundedness outcome
+- Review status
+- Execution trace
+
+Nodes should return explicit state updates.
+
+State initialization should occur once per workflow invocation.
+
+Retry operations should not reset the entire workflow.
+
+## 12. Failure Handling
+
+| Failure | Expected behavior |
+|---|---|
+| Missing evidence | Rewrite or abstain |
+| Contradictory evidence | Human review |
+| Retrieval failure | Controlled failure or abstention |
+| Invalid model response | Reject or bounded correction |
+| Unsupported claim | Block final answer |
+| Invalid citation | Reject unsupported response |
+| Retry limit exceeded | Stop execution |
+| Invalid state | Fail closed |
+
+## 13. Design Decisions
+
+| Decision | Rationale | Trade-off |
+|---|---|---|
+| FAISS for local retrieval | Low infrastructure cost | Limited database capabilities |
+| Ollama for local inference | Reduced cloud dependency | Local hardware constraints |
+| Azure integration | Enterprise-oriented experimentation | Cloud cost and connectivity |
+| Deterministic evidence grading | Reproducibility | Limited semantic reasoning |
+| LangGraph orchestration | Explicit workflow control | Additional implementation complexity |
+| Bounded retries | Predictable execution | May miss recoverable evidence |
+| Synthetic data | Privacy protection | Limited clinical realism |
+| Human review | Escalation of uncertainty | Additional review workload |
+
+## 14. Scalability Strategy
+
+Future scaling may involve:
+
+- Asynchronous ingestion
+- Distributed document processing
+- Managed search infrastructure
+- Stateless API services
+- Durable workflow state
+- Background evaluation workers
+- Model request concurrency controls
+- Authenticated tenant isolation
 - Centralized monitoring
-- Secure identity and secret management
+
+## 15. Architecture Limitations
+
+The prototype does not establish production-grade clinical safety.
+
+The initial retrieval retry design may replace previous evidence rather than accumulate it.
+
+Future implementations should preserve relevant evidence across attempts while maintaining patient scope, provenance and context limits.
+
+Clinical temporal reasoning, access control and semantic validation require further development.

@@ -1,0 +1,3 @@
+{"id":"P001","question":"What is the HbA1c value?","evidence":"HbA1c is 7.8%.","chosen":"HbA1c is 7.8%.","rejected":"HbA1c is 9.2%.","reason":"Incorrect laboratory value","severity":"major"}
+{"id":"P002","question":"What is the metformin dose?","evidence":"Metformin 500 mg twice daily.","chosen":"Metformin 500 mg twice daily.","rejected":"Metformin 1000 mg twice daily.","reason":"Incorrect medication dosage","severity":"critical"}
+{"id":"P003","question":"What is the creatinine value?","evidence":"Creatinine result is pending.","chosen":"The creatinine value is not available.","rejected":"Creatinine is 1.2 mg/dL.","reason":"Fabricated laboratory result","severity":"major"}

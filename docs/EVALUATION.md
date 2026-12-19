@@ -1,250 +1,269 @@
 
-# Clinical AI Evaluation Framework
+# Clinical RAG Evaluation Framework
 
-## 1. Evaluation Objective
+## 1. Objective
 
-The objective is to evaluate the quality, reliability, and
-performance of clinical retrieval-augmented generation systems.
+Evaluate whether the application retrieves appropriate clinical evidence and generates accurate, grounded and relevant responses.
 
-The evaluation framework separates retrieval quality from
-generated answer quality.
+Evaluation must distinguish retrieval quality from generation quality.
 
 ## 2. Evaluation Layers
 
-```mermaid
-flowchart TD
-    A[Clinical Evaluation Question] --> B[Evidence Retrieval]
-    B --> C[Retrieval Evaluation]
-    B --> D[Clinical Answer Generation]
-    D --> E[Answer Quality Evaluation]
-    E --> F[Critical Error Assessment]
-    F --> G[Human Review]
+1. Document extraction evaluation
+2. Chunking evaluation
+3. Retrieval evaluation
+4. Evidence grading evaluation
+5. Generation evaluation
+6. Groundedness evaluation
+7. Citation evaluation
+8. Workflow routing evaluation
+9. Human review evaluation
+10. Operational evaluation
+
+## 3. Golden Retrieval Dataset
+
+A golden retrieval dataset defines the documents or chunks expected to support a question.
+
+Example:
+
+```json
+{
+  "case_id": "RET001",
+  "question": "What is the HbA1c value?",
+  "relevant_chunk_ids": ["CH001"],
+  "category": "laboratory"
+}
 ```
 
-## 3. Golden Dataset Creation
+Golden labels must correspond to the actual indexed chunk identifiers.
 
-Golden datasets are created by reviewing synthetic clinical
-documentation and identifying relevant source evidence.
+Missing or invalid labels must be detected before metrics are calculated.
 
-Each retrieval evaluation record includes:
+## 4. Golden Clinical QA Dataset
 
-- Test case identifier
-- Clinical question
-- Answerability label
-- Relevant source document
-- Relevant page number
-- Relevant chunk identifier
+Example:
 
-Golden relevance labels are defined independently of
-generated model responses.
+```json
+{
+  "case_id": "CL001",
+  "question": "What is the HbA1c value?",
+  "reference_answer": "HbA1c is 7.8%.",
+  "reference_evidence": "HbA1c is 7.8%.",
+  "expected_outcome": "answered",
+  "category": "laboratory"
+}
+```
 
-## 4. Current Evaluation Dataset
+## 5. Unanswerable Case
 
-The initial corpus contains:
+```json
+{
+  "case_id": "CL002",
+  "question": "What is the documented blood pressure?",
+  "reference_answer": null,
+  "expected_outcome": "abstained",
+  "category": "missing_information"
+}
+```
 
-- One synthetic clinical PDF
-- One processed clinical chunk
-- Seven retrieval evaluation questions
-- Five answerable questions
-- Two unanswerable questions
+## 6. Contradictory Evidence Case
 
-Clinical information includes hypertension, type 2 diabetes,
-metformin, lisinopril, and follow-up recommendations.
+```json
+{
+  "case_id": "CL003",
+  "question": "What is the current metformin dose?",
+  "evidence": [
+    "Metformin 500 mg twice daily.",
+    "Metformin 1000 mg twice daily."
+  ],
+  "expected_outcome": "human_review",
+  "category": "potential_contradiction"
+}
+```
 
-The dataset supports initial functional validation rather than
-large-scale comparative evaluation.
+Dates and encounter context are required to establish whether the discrepancy represents a genuine contradiction.
 
-## 5. Retrieval Evaluation Metrics
+## 7. Retrieval Metrics
 
 ### Precision@K
 
-Precision@K measures the number of relevant retrieved chunks
-divided by the requested K.
-
-Precision@K = Relevant retrieved chunks / K
+Relevant retrieved results divided by K.
 
 ### Recall@K
 
-Recall@K measures the proportion of golden relevant chunks
-successfully retrieved.
-
-Recall@K = Relevant retrieved chunks / Total relevant chunks
+Relevant retrieved results divided by all known relevant results.
 
 ### Mean Reciprocal Rank
 
-MRR measures the average reciprocal rank of the first
-relevant retrieved result.
-
-A query with no relevant result receives a reciprocal rank
-of zero.
+Average reciprocal rank of the first relevant result.
 
 ### Hit Rate
 
-Hit Rate measures the proportion of answerable questions
-with at least one relevant retrieved chunk.
+Proportion of queries with at least one relevant result.
 
-### Latency
+### nDCG
 
-Retrieval latency measures the time required to retrieve
-clinical evidence.
+Normalized ranking quality based on graded relevance and position.
 
-Providers are warmed up before benchmark measurements.
+## 8. Clinical Evaluation Dimensions
 
-## 6. Retrieval Configurations
-
-The retrieval benchmark compares:
-
-1. FAISS vector retrieval
-2. Azure vector retrieval
-3. Azure keyword retrieval
-4. Azure hybrid retrieval
-
-The same evaluation questions and Top-K settings are used.
-
-## 7. Clinical Answer Evaluation Rubric
-
-| Quality Dimension | Weight |
+| Dimension | Proposed weight |
 |---|---:|
-| Clinical Factual Accuracy | 30% |
+| Clinical accuracy | 30% |
 | Groundedness | 25% |
-| Completeness | 20% |
-| Hallucination Avoidance | 15% |
-| Instruction Adherence | 10% |
+| Completeness | 15% |
+| Citation correctness | 10% |
+| Answer relevance | 10% |
+| Instruction adherence | 5% |
+| Clarity | 5% |
 
-Each dimension is rated from 0 to 5.
+These are proposed prototype weights.
+
+They are not clinically validated thresholds.
+
+## 9. Rating Scale
+
+| Score | Definition |
+|---|---|
+| 0 | Incorrect or unacceptable |
+| 1 | Major deficiencies |
+| 2 | Partially correct |
+| 3 | Mostly correct |
+| 4 | Fully meets the criterion |
 
 Weighted quality score:
 
-Sum of (Dimension rating / 5) multiplied by dimension weight.
+Sum of each criterion weight multiplied by its normalized rating.
 
-## 8. Rating Scale
+## 10. Critical Error Override
 
-| Rating | Interpretation |
+A critical clinical error should override the aggregate score.
+
+Examples:
+
+- Incorrect high-risk medication information
+- Wrong-patient attribution
+- Fabricated diagnosis
+- Clinically significant numerical error
+- Unsupported clinical recommendation
+
+Severity should reflect context and potential clinical impact.
+
+## 11. Error Taxonomy
+
+| Category | Description |
 |---|---|
-| 5 | Fully meets the quality criterion |
-| 4 | Minor quality issue |
-| 3 | Moderate quality issue |
-| 2 | Significant quality issue |
-| 1 | Major quality failure |
-| 0 | Completely fails the quality criterion |
+| Hallucination | Unsupported information |
+| Omission | Missing required information |
+| Numerical error | Incorrect clinical value |
+| Unit error | Incorrect measurement unit |
+| Medication error | Incorrect medication information |
+| Negation error | Reversed clinical meaning |
+| Temporal error | Incorrect time relationship |
+| Attribution error | Incorrect patient or source |
+| Citation error | Unsupported source reference |
+| Routing error | Incorrect workflow decision |
 
-This is a project-specific evaluation rubric and has not
-been clinically validated.
+## 12. Human Preference Evaluation
 
-## 9. Clinical Quality Dimensions
+Example:
 
-### Factual Accuracy
+```json
+{
+  "case_id": "PREF001",
+  "prompt": "What is the HbA1c value?",
+  "chosen": "HbA1c is 7.8%.",
+  "rejected": "HbA1c is 9.2%.",
+  "reason": "Incorrect laboratory value"
+}
+```
 
-Evaluates whether generated clinical information matches
-the documented source facts.
+Preference data can support evaluation and future preference-based training.
 
-### Groundedness
+Creating preference pairs does not itself constitute model fine-tuning.
 
-Evaluates whether generated claims are supported by
-retrieved clinical evidence.
+## 13. Human Evaluation
 
-### Completeness
+Reviewers should:
 
-Evaluates whether all clinically relevant information
-required to answer the question is included.
+- Follow consistent guidelines.
+- Evaluate against source evidence.
+- Record error categories.
+- Assign severity.
+- Document uncertainty.
+- Participate in adjudication when labels disagree.
 
-### Hallucination Avoidance
+Inter-annotator agreement can be measured using suitable statistics such as Cohen's kappa or Fleiss' kappa.
 
-Evaluates whether the model avoids inventing diagnoses,
-medications, findings, measurements, or clinical events.
+## 14. Historical Results
 
-### Instruction Adherence
+| Configuration | Reported score |
+|---|---:|
+| Ollama | 94% |
+| Initial Azure OpenAI | 60% |
+| Optimized Azure OpenAI | 95% |
 
-Evaluates whether the response follows the clinical prompt,
-formatting requirements, and abstention instructions.
+The earlier successful benchmark runs reported no critical errors.
 
-## 10. Critical Error Assessment
+These are preliminary historical results.
 
-Potential critical errors include:
+The exact benchmark metric, dataset size and experiment configuration must be verified from saved reports.
 
-- Fabricated diagnoses
-- Incorrect medications
-- Unsupported dosage information
-- Incorrect clinical measurements
-- Fabricated procedures
-- Unsupported treatment recommendations
-- Clinically significant contradictions
+## 15. Traditional Versus Agentic RAG
 
-Critical errors are evaluated separately from weighted scores.
+A controlled comparison should use the same evaluation cases.
 
-A response with a critical error should not receive safety
-acceptance solely because its aggregate score is high.
+| Metric | Traditional RAG | Agentic RAG |
+|---|---|---|
+| Answer accuracy | Pending measurement | Pending measurement |
+| Groundedness | Pending measurement | Pending measurement |
+| Critical error rate | Pending measurement | Pending measurement |
+| Appropriate abstention | Pending measurement | Pending measurement |
+| Average latency | Pending measurement | Pending measurement |
+| P95 latency | Pending measurement | Pending measurement |
+| Retrieval calls | Pending measurement | Pending measurement |
+| Token usage | Pending measurement | Pending measurement |
 
-## 11. Preliminary Human Evaluation Results
+Do not replace pending values with estimated results.
 
-| Dimension | Ollama | Azure OpenAI |
-|---|---:|---:|
-| Clinical Factual Accuracy | 4/5 | 5/5 |
-| Groundedness | 5/5 | 4/5 |
-| Completeness | 5/5 | 5/5 |
-| Hallucination Avoidance | 5/5 | 5/5 |
-| Instruction Adherence | 5/5 | 5/5 |
-| Weighted Quality Score | 94% | 95% |
-| Critical Error Observed | No | No |
+## 16. Experiment Tracking
 
-These results represent one manually evaluated response pair.
+Record:
 
-They do not establish aggregate accuracy, statistical
-significance, model superiority, or clinical safety.
+- Experiment identifier
+- Dataset version
+- Embedding model
+- Generation model
+- Provider
+- Chunk size
+- Chunk overlap
+- Top-K
+- Search mode
+- Prompt version
+- Retry limit
+- Evaluation metrics
+- Execution date
+- Git commit identifier
 
-## 12. Missing-Information Evaluation
+## 17. Regression Testing
 
-Unanswerable questions are used to evaluate whether
-the generation model abstains appropriately.
+Previously identified failures should become regression cases.
 
-For example, the synthetic clinical note documents
-hypertension but does not contain a numerical blood
-pressure reading.
+Run regression tests after changes to:
 
-The expected response is that the requested measurement
-is not documented.
+- Models
+- Prompts
+- Embeddings
+- Chunking
+- Retrieval parameters
+- Workflow routing
+- Groundedness rules
+- API behavior
 
-Returning a retrieved chunk for an unanswerable question
-does not automatically establish a retrieval failure.
+## 18. Evaluation Limitations
 
-Generation abstention is evaluated separately.
+The project uses synthetic data and a limited evaluation dataset.
 
-## 13. Benchmark Outputs
+Benchmark results cannot establish clinical safety or generalization to real-world patient records.
 
-The retrieval benchmark is designed to generate:
-
-- data/retrieval_benchmark_results.json
-- data/retrieval_benchmark_summary.json
-
-The evaluation dashboard displays aggregate metrics,
-individual retrieval results, and CSV export.
-
-Final measured retrieval results require review before
-being reported as validated project findings.
-
-## 14. Current Limitations
-
-- Small synthetic corpus
-- Limited evaluation questions
-- Single-reviewer annotation
-- Different embedding models across retrieval providers
-- No inter-reviewer agreement measurement
-- No statistical significance testing
-- No production clinical validation
-
-## 15. Planned Evaluation Enhancements
-
-- Larger synthetic clinical corpus
-- Multiple medical specialties
-- Human-validated golden answers
-- Claim-level evidence verification
-- Clinical omission detection
-- Hallucination rate measurement
-- Clinical error severity classification
-- Reviewer agreement measurement
-- LLM-as-a-judge evaluation
-- Human and automated evaluation comparison
-- Agentic workflow evaluation
-- Automated regression testing
-- P50 and P95 latency measurement
-- Cost and token efficiency analysis
+Independent clinical validation is outside the scope of this prototype.

@@ -1,0 +1,34 @@
+name: Clinical RAG Regression Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run deterministic regression tests
+        run: |
+          python -m unittest \
+            app.test_agentic_state \
+            app.test_evidence_grader \
+            app.test_agentic_routing \
+            app.test_query_rewriter \
+            app.test_retry_controller \
+            app.test_answer_generator \
+            app.test_groundedness -v

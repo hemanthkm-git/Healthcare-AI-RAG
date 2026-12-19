@@ -1,0 +1,11 @@
+case_id,category,expected_grade,actual_grade,passed,latency_seconds
+CL001,laboratory,sufficient,sufficient,True,0.0029663000000255124
+CL002,missing_evidence,insufficient,insufficient,True,9.9800000043615e-05
+CL003,medication_conflict,contradictory,contradictory,True,0.0014098999999987427
+CL004,missing_frequency,partial,partial,True,0.00027709999994840473
+CL005,pending_result,partial,partial,True,9.239999963028822e-05
+CL006,laboratory,sufficient,sufficient,True,0.0006069999999454012
+CL007,medication,sufficient,sufficient,True,0.00015609999991283985
+CL008,laboratory,sufficient,sufficient,True,0.0007036999995762017
+CL009,laboratory_conflict,contradictory,contradictory,True,0.0002644999999574793
+CL010,unsupported_inference,insufficient,insufficient,True,0.0001550000001770968

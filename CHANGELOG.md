@@ -1,133 +1,155 @@
 
 # Changelog
 
-All significant development changes to the Healthcare AI RAG
-project are documented in this file.
+All significant project changes are documented in this file.
 
-## Unreleased - Agentic AI Development
+The project follows incremental development milestones.
 
-### Added or In Development
+Version numbers below are suggested documentation milestones rather than verified Git release tags.
 
-- LangGraph workflow orchestration
-- Shared clinical workflow state
-- Clinical question classification
-- Dynamic retrieval strategy selection
-- Workflow execution tracing
-- Mermaid workflow visualization
+## [Unreleased]
 
-### Planned
+### Planned and In Progress
 
-- Evidence sufficiency evaluation
-- Conditional routing
-- Query rewriting
-- Bounded retrieval retries
-- Clinical groundedness verification
-- Human-in-the-loop review
+- Complete Agentic RAG workflow integration.
+- Validate bounded retrieval retries.
+- Add structured answer generation.
+- Add groundedness and citation validation.
+- Implement persistent human review.
+- Expand clinical golden datasets.
+- Introduce advanced evaluation metrics.
+- Implement retrieval reranking.
+- Extend API and Streamlit integration.
+- Add observability.
+- Add Docker configuration.
+- Add continuous integration.
+- Complete final repository documentation.
 
-## Development Milestone 0.9 - Azure AI Search
-
-### Added
-
-- Azure OpenAI embedding integration
-- Azure AI Search index configuration
-- HNSW vector indexing
-- Batch clinical document ingestion
-- Keyword search
-- Vector search
-- Hybrid search
-- Retrieval provider abstraction
-- Multi-provider API configuration
-- Retrieval evaluation framework
-- Golden relevance dataset
-- Evaluation dashboard implementation
-
-### Improved
-
-- Clinical source metadata preservation
-- Retrieval latency tracking
-- Generation token usage tracking
-- Configurable retrieval and generation providers
-
-### Validation
-
-Final retrieval benchmark review is pending.
-
-## Development Milestone 0.8 - Azure OpenAI Integration
+## [0.9.0] — Advanced Retrieval
 
 ### Added
 
-- Azure OpenAI generation
-- Ollama and Azure provider abstraction
-- Model comparison framework
-- Generation latency measurement
-- Token usage measurement
-- Structured clinical quality evaluation rubric
+- Azure AI Search integration.
+- Keyword retrieval.
+- Vector retrieval.
+- Hybrid retrieval.
+- Retrieval benchmarking.
+- Streamlit application interface.
 
 ### Evaluation
 
-Preliminary human evaluation of one response pair:
+- Expanded provider comparison experiments.
+- Improved retrieval evaluation methodology.
 
-- Ollama: 94% weighted quality score
-- Azure OpenAI: 95% weighted quality score
-- No critical errors observed in the evaluated pair
-
-These results are preliminary and do not establish
-aggregate model accuracy.
-
-## Development Milestone 0.7 - Application Interfaces
+## [0.8.0] — Azure OpenAI Integration
 
 ### Added
 
-- FastAPI backend
-- Swagger documentation
-- Clinical question-answering endpoint
-- Streamlit frontend
-- Clinical evidence visualization
+- Azure OpenAI generation integration.
+- Cloud embedding experimentation.
+- Provider configuration.
 
-## Development Milestone 0.5 - Clinical Evaluation
+### Evaluation
 
-### Added
+- Initial Azure benchmark approximately 60%.
+- Optimized Azure benchmark approximately 95%.
 
-- Initial clinical evaluation questions
-- Expected-answer checks
-- Retrieval evidence checks
-- Missing-information abstention testing
-- Manual clinical quality review
+### Notes
 
-## Development Milestone 0.4 - Local RAG
+Results are preliminary prototype benchmark outcomes.
+
+## [0.7.0] — API Integration
 
 ### Added
 
-- Ollama integration
-- Llama 3.2 3B
-- Clinical context construction
-- Evidence-grounded clinical prompting
+- FastAPI backend.
+- Interactive Swagger documentation.
+- Structured API request handling.
 
-## Development Milestone 0.3 - Local Vector Retrieval
-
-### Added
-
-- Sentence-transformer embeddings
-- FAISS vector index
-- Similarity-based clinical retrieval
-- Reusable retriever implementation
-
-## Development Milestone 0.2 - Clinical Document Processing
+## [0.6.0] — Clinical Evaluation
 
 ### Added
 
-- PDF extraction using pypdf
-- Clinical text cleaning
-- Overlapping chunking
-- Source metadata
-- Structured JSON processing
+- Initial synthetic clinical QA cases.
+- Automated evidence checks.
+- Answer evaluation.
+- Initial regression scenarios.
 
-## Development Milestone 0.1 - Project Initialization
+## [0.5.0] — Local RAG
 
 ### Added
 
-- Python development environment
-- Git repository
-- Project directory structure
-- Dependency management
-- Environment configuration
+- Ollama integration.
+- Prompt construction.
+- Local evidence-based generation.
+
+### Evaluation
+
+- Earlier Ollama benchmark approximately 94%.
+
+## [0.4.0] — Vector Retrieval
+
+### Added
+
+- FAISS vector indexing.
+- Similarity retrieval.
+- Local index artifacts.
+
+## [0.3.0] — Embeddings and Chunking
+
+### Added
+
+- Clinical text chunking.
+- Embedding generation.
+- Chunk inspection.
+
+## [0.2.0] — Document Processing
+
+### Added
+
+- Synthetic clinical PDF loading.
+- Text extraction.
+- Clinical document preprocessing.
+
+## [0.1.0] — Project Foundation
+
+### Added
+
+- Python project setup.
+- Virtual environment.
+- Dependency configuration.
+- Repository organization.
+- Initial project documentation.
+
+## Development Notes
+
+### Agentic RAG
+
+Initial LangGraph orchestration was introduced after the traditional RAG implementation.
+
+Extended components include:
+
+- Clinical workflow state
+- Evidence grading
+- Conditional routing
+- Query rewriting
+- Bounded retrieval retries
+
+Record their verified completion in the next release entry.
+
+### Security
+
+A GitHub push protection incident identified an Azure OpenAI credential in Git history.
+
+Credential rotation and history remediation must be verified before public repository publication.
+
+## Release Policy
+
+Create a release only after:
+
+- Required implementation is complete.
+- Tests pass.
+- Benchmark results are recorded.
+- Security checks pass.
+- Documentation matches the implementation.
+- Known limitations are documented.

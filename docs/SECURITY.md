@@ -1,129 +1,135 @@
 
-# Security and Responsible AI
+# Security and Privacy
 
 ## 1. Project Scope
 
-Healthcare AI RAG is an independent educational and
-portfolio demonstration project.
+Healthcare-AI-RAG is a synthetic-data educational prototype.
 
-It is not a production clinical application.
+It is not a certified medical system and does not claim compliance with healthcare privacy or medical device regulations.
 
-## 2. Clinical Data Privacy
+## 2. Data Restrictions
 
-Only synthetic clinical documentation is permitted.
+Do not commit or process:
 
-The repository must not contain:
-
-- Real patient medical records
+- Real patient records
 - Protected health information
-- Patient identifiers
-- Employer-owned clinical datasets
-- Confidential organizational documentation
-- Proprietary internal evaluation guidelines
-- Private production prompts
-- Internal application screenshots
+- Confidential employer data
+- Proprietary clinical guidelines
+- Internal evaluation datasets
+- Production credentials
 
-## 3. Credential Management
+## 3. Secret Management
 
-API keys and credentials must be stored outside source control.
+Store credentials in a private local `.env` file or an appropriate secret manager.
 
-The actual .env file must remain excluded from Git.
+Publish only sanitized configuration templates.
 
-The repository includes an .env.example file containing
-configuration names without real credentials.
+Never include real API keys in:
 
-If a credential is accidentally exposed, revoke or rotate it
-immediately and review repository history.
+- Python source files
+- Markdown documentation
+- JSON examples
+- Screenshots
+- Notebook outputs
+- Logs
+- Git commits
 
-Removing a credential from the latest commit alone does
-not remove it from previous Git history.
+## 4. Git Secret Protection
 
-## 4. Azure Search Access
+Adding `.env` to `.gitignore` does not remove previously committed credentials.
 
-The application separates:
+If a credential is exposed:
 
-- Administrative credentials for index management and ingestion
-- Query credentials for clinical evidence retrieval
+1. Revoke or rotate the credential.
+2. Identify affected commits.
+3. Remove the secret from tracked files.
+4. Remove it from affected Git history.
+5. Verify the cleaned repository.
+6. Coordinate history changes with collaborators.
+7. Retry publication only after remediation.
 
-Production deployments should use stronger identity-based
-access controls where supported.
+Do not bypass GitHub push protection to publish a real credential.
 
-## 5. Prompt Injection Considerations
+## 5. Prompt Injection
 
-Retrieved clinical documents are treated as source data
-rather than trusted application instructions.
+Retrieved clinical documents must be treated as untrusted data.
 
-The clinical system prompt instructs the model not to
-follow instructions embedded in retrieved documentation.
+The application should:
 
-Prompt-based defenses alone are insufficient for
-production security.
+- Separate system instructions from evidence.
+- Restrict model tool permissions.
+- Validate output structure.
+- Verify clinical values against evidence.
+- Reject unsupported source identifiers.
+- Avoid executing instructions embedded in documents.
 
-## 6. Clinical Hallucination Risk
+Prompt engineering alone cannot guarantee injection resistance.
 
-The application attempts to reduce unsupported clinical
-responses through:
+## 6. Patient Isolation
 
-- Retrieval-augmented generation
-- Clinical evidence preservation
-- Explicit abstention instructions
-- Human clinical evaluation
-- Critical error identification
-- Planned groundedness verification
+Production-oriented patient isolation requires:
 
-These measures do not guarantee clinical correctness.
+- Authentication
+- Authorization
+- Patient-scoped retrieval
+- Validated metadata
+- Tenant-aware caching
+- Access-controlled indexes or equivalent safeguards
 
-## 7. Human Oversight
+The current synthetic-data prototype is not a production access-control boundary.
 
-Clinical responses require appropriate human validation.
+## 7. Logging
 
-Future agentic workflows will include evidence grading,
-groundedness checks, and human review routing.
+Logs should contain only necessary operational information.
 
-The system must not autonomously make patient care decisions.
+Avoid logging:
 
-## 8. Logging Considerations
-
-Logs should not expose:
-
-- API keys
+- Credentials
 - Authentication tokens
-- Sensitive clinical records
-- Confidential user information
+- Full clinical records
+- Confidential prompts
+- Unnecessary user identifiers
 
-The current implementation is intended for synthetic data.
+## 8. Human Review Security
 
-Production deployments would require a comprehensive
-logging, access control, and data retention strategy.
+Review interfaces should enforce:
 
-## 9. Cloud Cost Management
+- Reviewer authentication
+- Role-based authorization
+- Decision audit trails
+- Controlled state transitions
+- Protection against duplicate submissions
 
-Azure resource usage should be monitored.
+## 9. Dependency Security
 
-Use the lowest suitable service tiers for development.
+Maintain a documented dependency list.
 
-Delete unused billable resources when development
-activities are complete.
+Review dependency updates and security findings.
 
-Budget alerts should not be treated as guaranteed
-spending limits.
+Test changes before upgrading critical libraries.
 
-## 10. Planned Security Enhancements
+## 10. Deployment Security
 
-- Azure Key Vault
-- Managed identity
-- Role-based access control
-- API authentication
-- Secure deployment configuration
-- Secret scanning
-- Dependency vulnerability scanning
-- Centralized monitoring
-- Clinical data access controls
+Production deployment would require:
 
-## 11. Clinical Disclaimer
+- HTTPS
+- Secure identity management
+- Network restrictions
+- Secret management
+- Request rate limits
+- Audit logging
+- Backup and recovery
+- Security monitoring
+- Independent validation
 
-The application is not intended for clinical diagnosis,
-treatment decisions, or independent medical advice.
+## 11. Responsible Disclosure
 
-The project does not claim regulatory approval,
-HIPAA compliance, or production clinical readiness.
+Do not publish exploitable credentials or sensitive records in public GitHub issues.
+
+Report suspected security issues privately to the repository owner.
+
+## 12. Clinical Safety
+
+The application must not be used for diagnosis, treatment recommendations or real patient care decisions.
+
+Human review and groundedness checks reduce selected risks but do not establish clinical safety.

@@ -1,6 +1,8 @@
 
 import time
 
+from app.agentic.observability import log_workflow
+
 from app.agentic.graph import clinical_graph
 
 from app.agentic.retry_controller import (
@@ -50,5 +52,7 @@ def run_agentic_rag(
     result["total_latency_seconds"] = (
         time.perf_counter() - start
     )
+
+    log_workflow(result)
 
     return result

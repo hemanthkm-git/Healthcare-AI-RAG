@@ -15,6 +15,8 @@ from app.rag import (
     generate_answer_with_metrics,
 )
 
+from app.agentic.api_router import router as agentic_router
+
 
 logging.basicConfig(level=logging.INFO)
 
@@ -42,6 +44,8 @@ app = FastAPI(
     version="2.0.0",
     lifespan=lifespan,
 )
+
+app.include_router(agentic_router)
 
 
 class AskRequest(BaseModel):

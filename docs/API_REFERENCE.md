@@ -1,154 +1,146 @@
 
-# Healthcare Clinical RAG API Reference
+# Healthcare-AI-RAG API Reference
 
-## Overview
+## 1. Overview
 
-The application exposes a REST API using FastAPI.
+The FastAPI backend exposes clinical question-answering functionality through HTTP endpoints.
 
-Base URL:
+The running application's OpenAPI schema is the authoritative reference for implemented routes.
+
+## 2. Base URL
+
+Local development:
 
 http://127.0.0.1:8000
 
-Interactive API documentation:
+## 3. Interactive Documentation
+
+Swagger UI:
 
 http://127.0.0.1:8000/docs
 
-API version: 2.0.0
+OpenAPI schema:
 
-## GET /health
+http://127.0.0.1:8000/openapi.json
 
-Returns application initialization status and supported
-retrieval and generation providers.
+## 4. Target Endpoint Contract
 
-Example response:
+The following endpoint names describe the intended extended API.
 
-```json
-{
-    "status": "healthy",
-    "version": "2.0.0",
-    "router_initialized": true,
-    "retrieval_providers": [
-        "faiss",
-        "azure"
-    ],
-    "llm_providers": [
-        "ollama",
-        "azure"
-    ]
-}
-```
+Confirm actual availability using Swagger.
 
-The health endpoint confirms application initialization.
-It does not independently verify connectivity to every
-external provider.
-
-## POST /ask
-
-Retrieves clinical evidence and generates an answer.
-
-### Request Body
-
-```json
-{
-    "question": "What medications are documented?",
-    "top_k": 3,
-    "retrieval_provider": "azure",
-    "search_mode": "hybrid",
-    "llm_provider": "azure"
-}
-```
-
-### Request Parameters
-
-| Parameter | Type | Description |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| question | string | Clinical question, 3 to 1000 characters |
-| top_k | integer | Requested chunks, 1 to 10 |
-| retrieval_provider | string | faiss or azure |
-| search_mode | string | vector, keyword, or hybrid |
-| llm_provider | string | ollama or azure |
+| GET | /health | Service health |
+| POST | /query | Traditional RAG question answering |
+| POST | /agentic/query | Agentic clinical workflow |
+| GET | /reviews | Retrieve authorized review records |
+| POST | /reviews/{review_id}/decision | Submit review decision |
+| GET | /metrics | Operational metrics |
 
-When FAISS is selected, vector retrieval is used.
+## 5. Example Clinical Query
 
-If provider values are omitted, environment configuration
-determines the selected providers.
+```json
+{
+  "question": "What is the HbA1c value?",
+  "retrieval_provider": "faiss",
+  "llm_provider": "ollama",
+  "search_mode": "vector",
+  "top_k": 3
+}
+```
 
-### Response Fields
+Use the actual provider identifiers and request schema defined in the application.
 
-| Field | Description |
+## 6. Example Validated Response
+
+```json
+{
+  "status": "completed",
+  "answer": "HbA1c is 7.8%.",
+  "evidence_grade": "sufficient",
+  "grounded": true,
+  "citations": [
+    {
+      "source_id": "S1",
+      "document": "synthetic_clinical_note.pdf"
+    }
+  ],
+  "retry_count": 0,
+  "retrieval_call_count": 1,
+  "requires_human_review": false
+}
+```
+
+This is an illustrative target response.
+
+## 7. Example Abstention Response
+
+```json
+{
+  "status": "abstained",
+  "answer": "The available clinical evidence does not support a reliable answer.",
+  "evidence_grade": "insufficient",
+  "grounded": false,
+  "citations": [],
+  "requires_human_review": false
+}
+```
+
+## 8. Example Human Review Response
+
+```json
+{
+  "status": "human_review_required",
+  "answer": null,
+  "requires_human_review": true,
+  "review_status": "pending",
+  "review_reason": "Potentially conflicting clinical evidence."
+}
+```
+
+## 9. HTTP Status Codes
+
+| Code | Meaning |
 |---|---|
-| question | Original clinical question |
-| answer | Generated clinical answer |
-| retrieval_provider | Selected retrieval provider |
-| search_mode | Selected search strategy |
-| llm_provider | Selected generation provider |
-| model | Model or deployment identifier |
-| retrieved_chunks | Number of retrieved chunks |
-| retrieval_latency_seconds | Retrieval processing time |
-| generation_latency_seconds | Generation processing time |
-| total_latency_seconds | Total request processing time |
-| input_tokens | Generation input token count |
-| output_tokens | Generation output token count |
-| sources | Retrieved clinical source records |
+| 200 | Request processed |
+| 400 | Invalid request |
+| 401 | Authentication required |
+| 403 | Access denied |
+| 404 | Resource not found |
+| 422 | Request validation failure |
+| 429 | Rate limit exceeded |
+| 500 | Internal application failure |
+| 503 | Provider or service unavailable |
 
-### Source Metadata
+Abstention may be a successful workflow outcome rather than an HTTP error.
 
-Each source may contain:
-
-- document
-- page_number
-- chunk_id
-- text
-- score
-- distance
-
-Azure Search scores and FAISS distances use different
-scoring mechanisms and should not be compared directly.
-
-### Example PowerShell Request
+## 10. PowerShell API Inspection
 
 ```powershell
-$body = @{
-    question = "What medications are documented?"
-    top_k = 3
-    retrieval_provider = "azure"
-    search_mode = "hybrid"
-    llm_provider = "azure"
-} | ConvertTo-Json
+$schema = Invoke-RestMethod `
+    -Uri "http://127.0.0.1:8000/openapi.json"
 
-Invoke-RestMethod `
-    -Uri "http://127.0.0.1:8000/ask" `
-    -Method Post `
-    -ContentType "application/json" `
-    -Body $body
+$schema.paths.PSObject.Properties.Name
 ```
 
-## Error Responses
+This lists the routes exposed by the running application.
 
-| HTTP Status | Description |
-|---|---|
-| 200 | Successful request |
-| 422 | Request validation error |
-| 503 | Retrieval or generation processing failure |
+## 11. Request Validation
 
-## Missing Evidence Handling
+The backend should validate:
 
-If no clinical chunks are retrieved, the application returns
-an abstention response without invoking the generation model.
+- Nonempty question
+- Supported provider
+- Supported retrieval mode
+- Positive bounded Top-K
+- Valid patient scope, where applicable
+- Authorized review operations
 
-When retrieved chunks do not contain the requested information,
-the generation prompt instructs the model to abstain.
+## 12. Security
 
-Prompt-based abstention does not guarantee reliable
-hallucination prevention.
+The local prototype is intended for controlled development.
 
-## Planned API Enhancements
+Production deployment requires authentication, authorization, transport security, rate limiting and audit controls.
 
-- Agentic RAG endpoint
-- Workflow execution traces
-- Evidence sufficiency scores
-- Groundedness evaluation
-- Human review status
-- Authentication and authorization
-- Request identifiers
-- Production observability
+Operational error messages should not expose credentials or sensitive clinical information.

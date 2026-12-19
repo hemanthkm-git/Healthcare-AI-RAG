@@ -1,250 +1,212 @@
 
-# Installation and Setup Guide
+# Healthcare-AI-RAG — Setup Guide
 
-## 1. Development Environment
+## 1. Supported Development Environment
 
-The application is developed using:
+The project was developed primarily on Windows using Python, PowerShell and VS Code.
 
-- Windows
-- Python 3.12
-- Visual Studio Code
-- PowerShell
+A system with 16 GB RAM can be used for small local experiments, depending on the selected model and available memory.
+
+GPU acceleration is optional for the initial prototype.
+
+## 2. Prerequisites
+
+Install:
+
+- Python compatible with the project dependencies
 - Git
+- VS Code
 - Ollama
-- Microsoft Azure
+- Optional Docker Desktop
 
-## 2. Create a Python Virtual Environment
+Azure resources are required only for cloud-based experiments.
 
-From the project root:
+## 3. Verify Installed Tools
+
+```powershell
+python --version
+git --version
+ollama --version
+```
+
+## 4. Open the Repository
+
+```powershell
+Set-Location "E:\GitHub Repositories\Healthcare-AI-RAG"
+```
+
+## 5. Virtual Environment
+
+Create a virtual environment only if one does not already exist.
 
 ```powershell
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+If PowerShell blocks activation, use a process-scoped policy where permitted:
 
 ```powershell
-python -m pip install -r requirements.txt
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
 ```
 
-Verify dependencies:
+## 6. Install Dependencies
 
 ```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-## 3. Environment Configuration
+## 7. Environment Configuration
 
-Create the environment file:
+Create a private `.env` file using the existing configuration template.
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure the required environment variables.
+Do not overwrite an existing working `.env` file unnecessarily.
 
-Do not commit the actual .env file.
+The application may require configuration for:
 
-## 4. Local LLM Setup
+- Local embedding model
+- Ollama generation model
+- Ollama service URL
+- Azure OpenAI endpoint
+- Azure authentication
+- Azure generation deployment
+- Azure embedding deployment
+- Azure API version
+- Azure AI Search endpoint
+- Azure Search index
+- Azure Search authentication
 
-Install Ollama from:
+Use the exact environment variable names expected by the existing provider modules.
 
-https://ollama.com/
+Do not rename working variables merely to match documentation examples.
 
-Download the local model:
+## 8. Local Model Configuration
 
-```powershell
-ollama pull llama3.2:3b
-```
-
-Verify the installed models:
+List installed models:
 
 ```powershell
 ollama list
 ```
 
-Start Ollama if it is not already running:
+Install the model required by the existing configuration if it is not already available:
+
+```powershell
+ollama pull <MODEL_NAME>
+```
+
+Start Ollama if required:
 
 ```powershell
 ollama serve
 ```
 
-## 5. Azure Resource Configuration
+If the service is already running, do not start a duplicate instance.
 
-Cloud execution requires:
+## 9. Document Preparation
 
-- An Azure subscription
-- An Azure OpenAI resource
-- A deployed chat model
-- A deployed embedding model
-- An Azure AI Search resource
+Place synthetic clinical documents in the existing input data directory.
 
-Configure the Azure endpoints, deployment names, API keys,
-search index name, and embedding dimensions in .env.
+Do not use real patient records.
 
-The configured embedding dimensions must match the actual
-embedding model output and Azure Search vector index.
+Run the existing document ingestion and chunking scripts.
 
-Use the lowest suitable service tiers and monitor Azure costs.
+Verify:
 
-## 6. Clinical Document Ingestion
+- Documents loaded
+- Text extracted
+- Chunks created
+- Metadata preserved
+- No unexpected empty chunks
 
-Place synthetic clinical PDF documents in:
+## 10. Build the Local Index
 
-data/raw/
+Execute the existing FAISS indexing module.
 
-Run the document ingestion pipeline:
+Verify:
 
-```powershell
-python -m app.ingestion
-```
+- Embeddings generated
+- Vector dimensions consistent
+- Index created
+- Metadata mapping saved
+- Retrieval smoke test passed
 
-Verify processed clinical chunks:
+## 11. Azure Integration
 
-```powershell
-python -m app.inspect_clinical_chunks
-```
+Cloud integration is optional.
 
-## 7. Azure Embedding Verification
+Before running Azure experiments:
 
-```powershell
-python -m app.azure_embeddings
-```
+1. Verify subscription and resource availability.
+2. Confirm endpoint and deployment names.
+3. Verify authentication.
+4. Confirm embedding compatibility.
+5. Check available quota and budget.
+6. Run a minimal smoke test.
+7. Execute only the required benchmark batch.
 
-Test semantic similarity:
+Do not assume Azure credits are still available.
 
-```powershell
-python -m app.test_embedding_similarity
-```
+## 12. Run the Backend
 
-## 8. Azure Search Index Creation
+Locate the existing FastAPI entry point.
 
-```powershell
-python -m app.azure_search_index
-```
-
-Upload clinical chunks:
+For an application defined in `app/main.py`:
 
 ```powershell
-python -m app.azure_ingestion
+python -m uvicorn app.main:app --reload
 ```
 
-Test Azure retrieval:
-
-```powershell
-python -m app.test_azure_search
-```
-
-Test cloud RAG:
-
-```powershell
-python -m app.test_azure_rag
-```
-
-## 9. Retrieval Provider Testing
-
-```powershell
-python -m app.test_retrieval_provider
-```
-
-## 10. Start FastAPI
-
-Open a terminal and activate the virtual environment.
-
-```powershell
-python -m uvicorn app.api:app --reload
-```
-
-API health endpoint:
-
-http://127.0.0.1:8000/health
-
-Swagger documentation:
+Open:
 
 http://127.0.0.1:8000/docs
 
-## 11. Start Streamlit
+## 13. Run the Frontend
 
-Open a separate terminal.
+Locate the Streamlit entry point.
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-python -m streamlit run frontend/streamlit_app.py
+python -m streamlit run <STREAMLIT_ENTRY_FILE>
 ```
 
-Application:
+Open:
 
 http://localhost:8501
 
-## 12. Model Benchmarking
+## 14. Offline Operation
+
+To verify offline operation:
+
+1. Install the required local models.
+2. Download local embedding dependencies while online.
+3. Build and persist the FAISS index.
+4. Select local retrieval and generation providers.
+5. Disconnect from the network.
+6. Restart the application.
+7. Run a synthetic clinical question.
+
+Offline operation requires local availability of both embeddings and generation.
+
+FAISS alone does not guarantee offline execution if the embedding provider uses Azure.
+
+## 15. Setup Validation
 
 ```powershell
-python -m app.benchmark_models
-```
-
-## 13. Retrieval Benchmarking
-
-Inspect the processed clinical chunks:
-
-```powershell
-python -m app.inspect_clinical_chunks
-```
-
-Populate the golden relevance labels in:
-
-data/retrieval_golden_dataset.json
-
-Run the benchmark:
-
-```powershell
-python -m app.benchmark_retrieval
-```
-
-## 14. Evaluation Dashboard
-
-```powershell
-python -m streamlit run frontend/evaluation_dashboard.py --server.port 8502
-```
-
-Dashboard:
-
-http://localhost:8502
-
-## 15. LangGraph Testing
-
-```powershell
+python -m pip check
 python -m app.test_langgraph
-python -m app.test_agentic_rag
-python -m app.visualize_agentic_graph
 ```
 
-These commands require the Phase 10 agentic modules.
+Run the deterministic test suite described in TESTING.md.
 
-## 16. Troubleshooting
-
-| Error | Suggested Action |
-|---|---|
-| ModuleNotFoundError | Activate the virtual environment and install dependencies |
-| Azure 401 Error | Verify API credentials |
-| Azure 403 Error | Verify authentication and network configuration |
-| Azure 404 Error | Verify resource, deployment, and index names |
-| Azure 429 Error | Check quota and retry after a delay |
-| Embedding Dimension Error | Verify embedding output and index dimensions |
-| FastAPI Connection Error | Confirm the backend is running |
-| Ollama Connection Error | Confirm Ollama is running |
-| Missing Golden Labels | Complete relevance annotations before benchmarking |
-
-## 17. Cost and Security
-
-Use synthetic clinical data only.
-
-Keep Azure API keys outside source control.
-
-Monitor Azure resource usage and delete unused billable resources
-when they are no longer required.
+Inspect the actual output before marking setup as complete.

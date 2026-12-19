@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP001",
+  "dataset_version": "1.0",
+  "embedding_model": "actual-model-name",
+  "generation_model": "actual-model-name",
+  "retrieval_provider": "faiss",
+  "search_mode": "vector",
+  "top_k": 5,
+  "max_retries": 2,
+  "prompt_version": "1.0",
+  "accuracy": null,
+  "critical_error_rate": null,
+  "p95_latency_seconds": null
+}
